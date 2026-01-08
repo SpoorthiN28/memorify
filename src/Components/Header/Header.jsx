@@ -1,0 +1,42 @@
+import { useContext, useRef } from 'react';
+
+import CartModal from '../CartModal/CartModal';
+import classes from './Header.module.css';
+import { CartContext } from '../../store/shopping-cart';
+
+export default function Header() {
+  const modal = useRef();
+  const { items } = useContext(CartContext);
+
+  const cartQuantity = items.length;
+
+  function handleOpenCartClick() {
+    modal.current.open();
+  }
+
+  let modalActions = <button>Close</button>;
+
+  if (cartQuantity > 0) {
+    modalActions = (
+      <>
+        <button>Close</button>
+        <button>Checkout</button>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <CartModal ref={modal} title="Your Cart" actions={modalActions} />
+      <header className={classes.mainHeader}>
+        <div className={classes.mainTitle}>
+          <img src="logo.webp" alt="Memories" />
+          <h1>Memorify</h1>
+        </div>
+        <p>
+          <button onClick={handleOpenCartClick}>Cart ({cartQuantity})</button>
+        </p>
+      </header>
+    </>
+  );
+}
